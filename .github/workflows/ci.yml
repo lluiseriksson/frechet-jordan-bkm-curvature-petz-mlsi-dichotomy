@@ -1,0 +1,43 @@
+name: Cycle 29 Dual Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4-standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain $(cat lean-toolchain)
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Verify 32 standalone Init-only Lean 4.36.0 theorems
+        run: |
+          lean --version
+          lean -DwarningAsError=true lean/FrechetJordanPetzMlsi.lean
+
+  zero-float-qi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run AST-audited zero-float exact Q(i) suite (6/6)
+        run: python verify/verify_zero_float.py
+
+  pytest-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run pytest
+        run: pytest -q tests/test_c29.py

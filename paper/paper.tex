@@ -1,0 +1,563 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\MM}{M_N(\C)}
+\newcommand{\HH}{\mathcal{H}_0}
+\newcommand{\JJ}{\mathcal{J}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\aloc}{\alpha_{\mathrm{loc}}}
+\newcommand{\aglob}{\alpha_{\mathrm{MLSI}}^{\mathrm{glob}}}
+\newcommand{\kbkm}{\kappa_{\mathrm{BKM}}}
+\newcommand{\kf}{\kappa_f}
+
+\title{\vspace{-1.0cm}\textbf{Universal Fr\'echet--Jordan Equivariance, the Sharp \texorpdfstring{$N=2$ vs.\ $N \ge 3$}{N=2 vs. N>=3} Entropic Curvature Dichotomy, Petz Monotone-Metric Classification, and Exact \texorpdfstring{$N$}{N}-Dimensional Global MLSI Phase Transition for Driven Lindblad Semigroups}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four exact structural theorems governing non-tracial entropic and monotone-metric Ricci curvature and global modified logarithmic Sobolev inequalities (MLSI) for finite-dimensional driven, non-detailed-balance Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) semigroups $\LL_\Omega^*(\rho) = -i[\Omega H, \rho] + \LL_0^*(\rho)$ on $\MM$ ($N \ge 2$), completely resolving Open Frontier~1 of~\cite{Eriksson2026C28} and uncovering a sharp dimensional phase transition between qubits ($N = 2$) and all higher-dimensional quantum systems ($N \ge 3$).
+
+First (\emph{Universal Fr\'echet--Jordan Equivariance Law across All Petz Monotone Metrics}), for \emph{any} primitive driven GKSL generator $\LL_\Omega^*$ whose non-equilibrium steady state (NESS) converges to a faithful secular limit $\sigma_0 \in \CC(H)$ ($\sigma_0 > 0$, $P_{\CC(H)}(\LL_0^*(\sigma_0)) = 0$) and \emph{any} symmetric Petz monotone quantum metric $M_{\sigma, f}$ ($f(1) = 1$, $f(x) = x f(x^{-1})$), unitary equivariance of $M_{\sigma, f}$ yields the exact large-drive limit of the symmetric drift operator $H_{A,f}(\Omega) := \Sym(M_{\sigma_\infty,f}^{1/2}(-\LL_\Omega^*|_{\HH})M_{\sigma_\infty,f}^{-1/2})$:
+\[
+\lim_{|\Omega|\to\infty} H_{A,f}(\Omega)
+\;=\; H_{\infty, f}(\LL_0^*, \sigma_0)
+\;:=\; \Sym\!\Bigl(M_{\sigma_0,f}^{1/2}(-\LL_0^*|_{\HH})M_{\sigma_0,f}^{-1/2}
+- D(M_f^{1/2})_{\sigma_0}\bigl[\LL_0^*(\sigma_0)\bigr] M_{\sigma_0,f}^{-1/2}\Bigr),
+\]
+independent of the eigenvalues of $H$. Whenever $\sigma_0 = \frac{1}{N} I_N$ (ergodic/transverse drive), universality of $f'(1) = \frac{1}{2}$ makes the Fr\'echet anomaly \emph{completely independent of the Petz metric $f$}, collapsing to the traceless Jordan anticommutator $\frac{N}{4}\JJ_{\LL_0^*(I_N/N)}$ where $\JJ_Y(X) := \{Y, X\} - \frac{2}{N}\Tr(YX)I_N$.
+
+Second (\emph{Sharp $N = 2$ Clifford vs.\ $N \ge 3$ Jordan-Anomaly Dichotomy and Exact Collapse Law}), for the driven isotropic reset semigroup $\LL_\Omega^*(\rho) = -i[\Omega H, \rho] + \gamma(\tau_0 - \rho)$ (the exact $N$-level $T_1 = T_2$ archetype with zero Liouvillian exceptional point) with $P_{\CC(H)}(\tau_0) = \frac{1}{N} I_N$ ($\Delta_0 = \tau_0 - \frac{1}{N} I_N \neq 0$), we prove that $H_\infty(\tau_0) = \gamma(I + \frac{N}{4}\JJ_{\Delta_0}) \ge \frac{1}{2}\gamma I$ universally. At $N = 2$, the Clifford identity $\{\sigma_a, \sigma_b\}_0 \equiv 0$ annihilates $\JJ_{\Delta_0}$, yielding $\aloc(\Omega) \to \gamma$ and bounded strictly positive curvature $\kf(\Omega) > 0$ for all $\Omega \in \R$. In stark contrast, for \emph{every} $N \ge 3$ and \emph{every} $\tau_0 \neq \frac{1}{N}I_N$, $\JJ_{\Delta_0} \neq 0$ induces an $O(1)$ local MLSI deficit ($\aloc(\infty) < \gamma$, saturating $\frac{1}{2}\gamma$ for every pure target $\tau_0 = |\psi\rangle\langle\psi|$) and a universal Petz-invariant linear curvature collapse $\kf(\Omega) \sim \lambda_{\min}(S_{\mathrm{Jordan}})|\Omega| \to -\infty$. For any pure target $\tau_0 = |\psi\rangle\langle\psi|$, an exact $3\times 3$ tridiagonal reduction and the identity $(N-2)^2 + N^2(N-2) = (N-2)(N-1)(N+2)$ determine the complete spectrum of $S_{\mathrm{Jordan}}$ for \emph{all} $N \ge 2$ and \emph{all} $H$ independently of higher moments of $H$, yielding the exact closed-form collapse law
+\[
+\lim_{|\Omega|\to\infty} \frac{\kf(\Omega)}{|\Omega|}
+\;=\; -\frac{\sqrt{N - 2}}{2}\,\sqrt{\Var(H)}
+\qquad (\forall N \ge 2,\;\forall \text{ symmetric Petz } f).
+\]
+
+Third (\emph{Universal $N = 2$ Petz Monotone-Metric Classification, Sharp Lower Bound $(1 - \frac{1}{\sqrt{3}})\gamma$, and Harmonic-Metric Rigidity}), on the $N = 2$ isotropic $T_1 = T_2$ line we prove that the persistent large-drive curvature deficit across all symmetric Petz metrics is governed linearly by Petz's second derivative $f''(1) \in [-\frac{1}{2}, 0]$:
+\[
+\lim_{|\Omega|\to\infty} \kf(\Omega) \;=\; \gamma\Bigl(1 - \bigl(\tfrac{1}{2} + f''(1)\bigr)\eta^2\Bigr),
+\]
+unifying SLD ($1-\frac{1}{2}\eta^2$), Wigner--Yanase ($1-\frac{3}{8}\eta^2$), BKM ($1-\frac{1}{3}\eta^2$), KMS ($1-\frac{1}{4}\eta^2$), and the maximal harmonic metric ($1$). We derive the exact closed-form SLD curvature $\kappa_{\mathrm{SLD}}(\Omega) = \gamma\bigl(1 - \sqrt{\frac{\gamma^2 + 4\Omega^2}{3\gamma^2 + 16\Omega^2}}\bigr)$ at $T = 0$, proving the optimal uniform Petz lower bound $\kf(\Omega) > (1 - \frac{1}{\sqrt{3}})\gamma \approx 0.42265\,\gamma$ for all $f, \Omega, \eta$, and prove that $f_{\min}(x) = \frac{2x}{1+x}$ is the unique Petz metric with zero $N = 2$ deficit (via exact Bloch-ball isotropy $M_{\sigma,\mathrm{HARM}} = \frac{2}{1-r^2}I_3$), while still collapsing as $-\frac{\sqrt{N-2}}{2}\sqrt{\Var(H)}|\Omega|$ in every $N \ge 3$.
+
+Fourth (\emph{Exact $N$-Dimensional Global MLSI Phase Transition}), proving the exact basis-free entropy-production identity $I_\infty(\rho) = \gamma(D(\rho\|\frac{1}{N}I_N) + D(\tau_0\|\rho) - D(\tau_0\|\frac{1}{N}I_N) + N\langle \rho - \frac{1}{N}I_N, \tau_0 - \frac{1}{N}I_N\rangle_{\mathrm{HS}})$ and applying Peierls--Bogoliubov/Jensen gives $\aglob(\infty) \ge \frac{1}{2}\gamma$ unconditionally for all $N \ge 2$ and all $\tau_0$, with exact pure-target phase jump $\lim_{|\Omega|\to\infty}\aglob(N, \Omega) = \frac{\gamma}{2\ln 2}$ at $N = 2$ versus $\frac{1}{2}\gamma = \aloc(\infty)$ for \emph{every} $N \ge 3$ (saturated on the full $(N^2-2)$-dimensional manifold $\{\rho : \rho|\psi\rangle = \frac{1}{N}|\psi\rangle\}$), inverting the qubit local-vs.-global hierarchy. All algebraic and spectral theorems are verified across 32 standalone zero-Mathlib Lean~4.36.0 theorems and 6 AST-audited zero-float $\Q(i)$ matrix/interval suites.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Bogoliubov--Kubo--Mori metric, Petz monotone quantum metrics, Jordan anticommutator, Fr\'echet equivariance, entropic Ricci curvature, modified logarithmic Sobolev inequality, driven Lindblad semigroups, Lean~4 formal verification.\\
+\textbf{MSC 2020:} 81S22, 46L57, 47D07, 94A17, 15A42.
+
+% =========================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% =========================================================================
+
+Understanding how strong coherent Hamiltonian driving interacts with irreversible dissipation to govern the entropic convergence rate of finite-dimensional open quantum systems is a central problem in quantum Markov semigroup theory and quantum information geometry~\cite{Petz1996,CarlenMaas2017,DattaRouze2020,GaoRouze2022,Li2024}. In our preceding work~\cite{Eriksson2026C28}, we established the universal non-tracial Bogoliubov--Kubo--Mori (BKM) hyperbolic commutator law for any primitive GKSL generator $\LL^*$ on $\MM$ with faithful non-equilibrium steady state (NESS) $\sigma > 0$: writing $A = M_\sigma^{1/2}(-\LL^*|_{\HH})M_\sigma^{-1/2} = H_A + K_A$ with respect to the true BKM metric $M_\sigma = P_{\HH} J_\sigma^{-1} P_{\HH}$ on $\HH = \Herm_0(\MM)$, the local modified logarithmic Sobolev constant $\aloc$ and local BKM entropic Ricci curvature $\kbkm$ satisfy
+\begin{equation}
+\label{eq:c28-bkm-law}
+\aloc(\LL^*) = \lambda_{\min}(H_A), \qquad
+\kbkm(\LL^*) = \lambda_{\min}\!\left(H_A + \sinh\!\Bigl(\frac{1}{2}\ad_{\log H_A}\Bigr)(K_A)\right).
+\end{equation}
+Applied to the driven thermal Optical Bloch qubit ($N = 2$),~\eqref{eq:c28-bkm-law} revealed a striking phenomenon on the isotropic $T_1 = T_2$ line (where the Liouvillian exceptional point vanishes, $\Omega_{\mathrm{EP}} = 0$): even though $\sigma_\infty(\Omega) \to \frac{1}{2}I_2$ and $\aloc(\Omega) \to \gamma_1$ as $|\Omega| \to \infty$, the $O(\Omega^{-2})$ anisotropy of the BKM logarithmic mean resonates with the $O(\Omega)$ Rabi rotation to produce a \emph{persistent $O(1)$ BKM curvature deficit} $\lim_{|\Omega|\to\infty} \kbkm(\Omega) = \gamma_1(1 - \frac{1}{3}\eta^2) > 0$, while $\kbkm(\Omega)$ stays strictly positive for all $\Omega \in \R$ and the global MLSI constant converges to $\frac{\gamma_\downarrow}{2\ln 2}$ at $T = 0$.
+
+Open Frontier~1 of~\cite{Eriksson2026C28} asked whether driven $N$-level dissipative semigroups at isotropic relaxation ($T_1 = T_2$) exhibit an analogous $O(1)$ dimension-dependent persistent BKM deficit $\Delta_{\mathrm{BKM}}(N, \eta)$. The answer turns out to be dramatically richer and structurally unexpected: \emph{the qubit $N = 2$ is an algebraic exception}. Because the traceless anticommutator $\{A, B\}_0 := AB + BA - \frac{2}{N}\Tr(AB)I_N$ vanishes identically on $\mathfrak{su}(2)$ (Clifford algebra) but is nondegenerate on $\mathfrak{su}(N)$ for every $N \ge 3$, the first-order Fr\'echet derivative of \emph{every} symmetric Petz monotone quantum metric $M_{\sigma, f}$ produces an $O(1)$ Jordan-anticommutator anomaly in $H_{A, f}(\Omega)$ for all $N \ge 3$. This single algebraic mechanism simultaneously causes:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item an $O(1)$ persistent \emph{local MLSI deficit} ($\aloc(\infty) = \frac{1}{2}\gamma < \gamma$ for pure targets in all $N \ge 3$, versus $\gamma$ in $N = 2$), completely independent of both $H$ and the Petz metric $f$;
+\item a universal \emph{linear $O(|\Omega|)$ curvature collapse} $\kf(\Omega) \sim -\frac{\sqrt{N-2}}{2}\sqrt{\Var(H)}\,|\Omega| \to -\infty$ across all symmetric Petz metrics in every $N \ge 3$, contrasting with all-$\Omega$ strict positivity $\kf(\Omega) > (1 - \frac{1}{\sqrt{3}})\gamma$ in $N = 2$;
+\item a sharp $N = 2$ vs.\ $N \ge 3$ \emph{Petz metric classification}: in $N = 2$, the persistent deficit scales linearly with Petz's second derivative $\frac{1}{2} + f''(1) \in [0, \frac{1}{2}]$ and vanishes uniquely for the maximal harmonic metric $f_{\min}(x) = \frac{2x}{1+x}$, whereas in $N \ge 3$ all symmetric Petz metrics collapse with the identical Jordan slope;
+\item an exact $N = 2$ vs.\ $N \ge 3$ \emph{global MLSI phase transition}: for pure targets $\tau_0 = |\psi\rangle\langle\psi|$, $\lim_{|\Omega|\to\infty}\aglob(N, \Omega)$ jumps discontinuously from $\frac{\gamma}{2\ln 2}$ at $N = 2$ to $\frac{1}{2}\gamma = \aloc(\infty)$ for every $N \ge 3$, reversing the local-vs.-global ordering.
+\end{enumerate}
+
+% =========================================================================
+\section{Universal Fr\'echet--Jordan Equivariance across All Petz Monotone Metrics}
+\label{sec:frechet-jordan}
+% =========================================================================
+
+Let $\mathcal{F}_{\mathrm{Petz}}$ denote the convex set of standard symmetric operator monotone functions $f : (0, \infty) \to (0, \infty)$ satisfying $f(1) = 1$ and $f(x) = x f(x^{-1})$~\cite{Petz1996,KuboAndo1980}. Every $f \in \mathcal{F}_{\mathrm{Petz}}$ is real-analytic on $(0,\infty)$, satisfies $f'(1) = \frac{1}{2}$ universally, and obeys the sharp Petz ordering
+\begin{equation}
+\label{eq:petz-bounds}
+f_{\min}(x) := \frac{2x}{1+x} \;\le\; f(x) \;\le\; \frac{1+x}{2} =: f_{\max}(x) \qquad (\forall x > 0),
+\end{equation}
+with canonical representatives $f_{\mathrm{HARM}} = f_{\min}$ (harmonic, $f''(1) = -\frac{1}{2}$), $f_{\mathrm{KMS}}(x) = \sqrt{x}$ (geometric, $f''(1) = -\frac{1}{4}$), $f_{\mathrm{BKM}}(x) = \frac{x-1}{\ln x}$ (logarithmic, $f''(1) = -\frac{1}{6}$), $f_{\mathrm{WY}}(x) = (\frac{1+\sqrt{x}}{2})^2$ (Wigner--Yanase, $f''(1) = -\frac{1}{8}$), and $f_{\mathrm{SLD}} = f_{\max}$ (arithmetic/SLD, $f''(1) = 0$).
+
+For any faithful state $\sigma = \sum_{j=1}^N p_j |j\rangle\langle j| > 0$, the Petz mean superoperator $J_{\sigma, f}$ acts in the eigenbasis of $\sigma$ by entrywise multiplication by the symmetric mean $m_f(p_j, p_k) := p_k f(p_j/p_k)$, and its inverse $J_{\sigma, f}^{-1}$ induces the \emph{Petz monotone Riemannian metric tensor} $M_{\sigma, f} : \HH \to \HH$ on $\HH = \Herm_0(\MM)$ via
+\begin{equation}
+\label{eq:petz-metric}
+\langle X, M_{\sigma, f} Y\rangle_{\mathrm{HS}} \;:=\; \Tr\bigl(X\,J_{\sigma, f}^{-1}(Y)\bigr) \qquad (X, Y \in \HH),
+\end{equation}
+which automatically incorporates the exact Schur-complement projection $P_{\HH} J_{\sigma, f}^{-1} P_{\HH}$ (Remark~2.2 of~\cite{Eriksson2026C28}). Given any primitive GKSL generator $\LL^*$ with faithful NESS $\sigma > 0$, define the $f$-normalized generator $A_f := M_{\sigma, f}^{1/2}(-\LL^*|_{\HH})M_{\sigma, f}^{-1/2} = H_{A,f} + K_{A,f}$ ($H_{A,f} = \Sym(A_f)$, $K_{A,f} = \frac{1}{2}(A_f - A_f^T)$). Whenever $H_{A,f} > 0$, the local $f$-dissipation rate and local $f$-Ricci curvature are defined by
+\begin{equation}
+\label{eq:petz-curv-def}
+\alpha_{\mathrm{loc}, f}(\LL^*) := \lambda_{\min}(H_{A,f}), \qquad
+\kf(\LL^*) := \lambda_{\min}\!\left(H_{A,f} + \sinh\!\Bigl(\frac{1}{2}\ad_{\log H_{A,f}}\Bigr)(K_{A,f})\right),
+\end{equation}
+reducing for $f = f_{\mathrm{BKM}}$ identically to $\aloc(\LL^*)$ and $\kbkm(\LL^*)$ in~\eqref{eq:c28-bkm-law}.
+
+\begin{theorem}[Universal Fr\'echet--Jordan Equivariance Law across All Petz Monotone Metrics]
+\label{thm:frechet-jordan}
+Let $\LL_\Omega^*(\rho) = -i[\Omega H, \rho] + \LL_0^*(\rho)$ be a driven GKSL generator on $\MM$ ($N \ge 2$) with $H \in \Herm(\MM)$, and let $\CC(H) := \{X \in \MM : [H, X] = 0\}$ denote the commutant of $H$ with Hilbert--Schmidt orthogonal projection $P_{\CC(H)}$. Suppose $\LL_\Omega^*$ has a unique faithful NESS $\sigma_\infty(\Omega)$ admitting a large-drive asymptotic expansion
+\begin{equation}
+\label{eq:ness-expansion}
+\sigma_\infty(\Omega) \;=\; \sigma_0 + \frac{1}{\Omega}\sigma_1 + O(\Omega^{-2}) \qquad (|\Omega| \to \infty)
+\end{equation}
+with $\sigma_0 > 0$ faithful. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Secular Balance and Universal Fr\'echet Limit:} The limit state satisfies $\sigma_0 \in \CC(H)$, $P_{\CC(H)}(\LL_0^*(\sigma_0)) = 0$, and $i[H, \sigma_1] = \LL_0^*(\sigma_0)$. For \emph{every} symmetric Petz monotone metric $f \in \mathcal{F}_{\mathrm{Petz}}$,
+\begin{equation}
+\label{eq:frechet-master}
+\lim_{|\Omega|\to\infty} H_{A,f}(\Omega)
+\;=\; H_{\infty, f}(\LL_0^*, \sigma_0)
+\;:=\; \Sym\!\Bigl(M_{\sigma_0, f}^{1/2}(-\LL_0^*|_{\HH})M_{\sigma_0, f}^{-1/2}
+- D(M_f^{1/2})_{\sigma_0}\bigl[\LL_0^*(\sigma_0)\bigr]\,M_{\sigma_0, f}^{-1/2}\Bigr),
+\end{equation}
+where $D(M_f^{1/2})_{\sigma_0}[Y] := \frac{d}{ds}\big|_{s=0} M_{\sigma_0 + sY, f}^{1/2}$ is the Fr\'echet derivative of the positive-definite square root of the Petz metric tensor. In particular, $H_{\infty, f}(\LL_0^*, \sigma_0)$ is \emph{completely independent of the eigenvalues of $H$} given the secular state $\sigma_0$.
+
+\item \textbf{Universal Petz-Invariant Jordan Anomaly at Tracial Secular Limit ($\sigma_0 = \frac{1}{N} I_N$):} Whenever $\sigma_0 = \frac{1}{N} I_N$, every symmetric Petz metric $f \in \mathcal{F}_{\mathrm{Petz}}$ has the identical first-order Fr\'echet derivative
+\begin{equation}
+\label{eq:petz-first-order}
+D(M_f)_{\frac{1}{N}I_N}[Y] \;=\; -\frac{N^2}{2}\,\JJ_Y, \qquad
+D(M_f^{1/2})_{\frac{1}{N}I_N}[Y]\,M_{\frac{1}{N}I_N, f}^{-1/2} \;=\; -\frac{N}{4}\,\JJ_Y \qquad (\forall Y \in \HH),
+\end{equation}
+where $\JJ_Y : \HH \to \HH$ denotes the traceless Jordan anticommutator $\JJ_Y(X) := \{Y, X\} - \frac{2}{N}\Tr(YX)I_N$. Consequently,~\eqref{eq:frechet-master} becomes \emph{strictly independent of $f \in \mathcal{F}_{\mathrm{Petz}}$}:
+\begin{equation}
+\label{eq:jordan-master}
+\lim_{|\Omega|\to\infty} H_{A,f}(\Omega)
+\;=\; \Sym(-\LL_0^*|_{\HH}) + \frac{N}{4}\,\JJ_{\LL_0^*(I_N/N)}
+\qquad (\forall f \in \mathcal{F}_{\mathrm{Petz}}).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting~\eqref{eq:ness-expansion} into $-i[\Omega H, \sigma_\infty] + \LL_0^*(\sigma_\infty) = 0$ and equating powers of $\Omega$ gives $i[H, \sigma_0] = 0$ (at $O(\Omega)$), hence $\sigma_0 \in \CC(H)$, and $-i[H, \sigma_1] + \LL_0^*(\sigma_0) = 0$ (at $O(1)$), hence $i[H, \sigma_1] = \LL_0^*(\sigma_0)$ and $P_{\CC(H)}(\LL_0^*(\sigma_0)) = P_{\CC(H)}(i[H,\sigma_1]) = 0$.
+
+Because every Petz metric is unitarily equivariant, $M_{U\sigma U^*, f} = \mathrm{Ad}_U\,M_{\sigma, f}\,\mathrm{Ad}_{U^*}$ for every unitary $U \in U(N)$, and taking the unique positive-definite square root preserves equivariance: $M_{U\sigma U^*, f}^{1/2} = \mathrm{Ad}_U\,M_{\sigma, f}^{1/2}\,\mathrm{Ad}_{U^*}$. Setting $U_t = e^{-itH}$ and noting $U_t \sigma_0 U_t^* = \sigma_0$ (since $[H, \sigma_0] = 0$), we obtain first $[M_{\sigma_0, f}^{1/2}, i\ad_H] = 0$, and second, by differentiating $M_{U_t(\sigma_0 + s\sigma_1)U_t^*, f}^{1/2} = \mathrm{Ad}_{U_t} M_{\sigma_0 + s\sigma_1, f}^{1/2} \mathrm{Ad}_{U_t^*}$ with respect to $s$ at $s = 0$ and then with respect to $t$ at $t = 0$, the exact Fr\'echet--Leibniz equivariance identity:
+\begin{equation}
+\label{eq:frechet-leibniz}
+\bigl[i\ad_H,\; D(M_f^{1/2})_{\sigma_0}[\sigma_1]\bigr]
+\;=\; D(M_f^{1/2})_{\sigma_0}\bigl[i[H, \sigma_1]\bigr]
+\;=\; D(M_f^{1/2})_{\sigma_0}\bigl[\LL_0^*(\sigma_0)\bigr].
+\end{equation}
+Now expand $M_{\sigma_\infty, f}^{1/2} = M_{\sigma_0, f}^{1/2} + \Omega^{-1} D(M_f^{1/2})_{\sigma_0}[\sigma_1] + O(\Omega^{-2})$ and $M_{\sigma_\infty, f}^{-1/2} = M_{\sigma_0, f}^{-1/2} - \Omega^{-1} M_{\sigma_0, f}^{-1/2} D(M_f^{1/2})_{\sigma_0}[\sigma_1] M_{\sigma_0, f}^{-1/2} + O(\Omega^{-2})$. Conjugating $-\LL_\Omega^*|_{\HH} = i\Omega\ad_H - \LL_0^*|_{\HH}$ yields
+\begin{align*}
+A_f(\Omega) &= M_{\sigma_\infty, f}^{1/2}(i\Omega\ad_H - \LL_0^*|_{\HH}) M_{\sigma_\infty, f}^{-1/2} \\
+&= i\Omega\ad_H + M_{\sigma_0, f}^{1/2}(-\LL_0^*|_{\HH}) M_{\sigma_0, f}^{-1/2}
++ \bigl[D(M_f^{1/2})_{\sigma_0}[\sigma_1],\, i\ad_H\bigr] M_{\sigma_0, f}^{-1/2} + O(\Omega^{-1}).
+\end{align*}
+Since $[D(M_f^{1/2})_{\sigma_0}[\sigma_1], i\ad_H] = -[i\ad_H, D(M_f^{1/2})_{\sigma_0}[\sigma_1]] = -D(M_f^{1/2})_{\sigma_0}[\LL_0^*(\sigma_0)]$ by~\eqref{eq:frechet-leibniz} and $i\ad_H$ is skew-symmetric on $\HH$, taking the symmetric part $\Sym(A_f(\Omega))$ gives~\eqref{eq:frechet-master} immediately.
+
+(ii) Let $\sigma_s = \frac{1}{N} I_N + s Y$ with $Y = \sum_j y_j |j\rangle\langle j| \in \HH$ diagonal. Because every $f \in \mathcal{F}_{\mathrm{Petz}}$ satisfies $f(1) = 1$ and $f'(1) = \frac{1}{2}$ (differentiating $f(x) = x f(x^{-1})$ at $x = 1$ gives $f'(1) = f(1) - f'(1)$),
+\[
+m_f\!\left(\frac{1}{N} + s y_j,\, \frac{1}{N} + s y_k\right)
+= \left(\frac{1}{N} + s y_k\right) f\!\left(1 + N s (y_j - y_k) + O(s^2)\right)
+= \frac{1}{N} + \frac{s}{2}(y_j + y_k) + O(s^2).
+\]
+Inverting entrywise gives $m_f(\frac{1}{N} + s y_j, \frac{1}{N} + s y_k)^{-1} = N - \frac{N^2}{2} s (y_j + y_k) + O(s^2)$, which in operator form on $\MM$ reads $J_{\sigma_s, f}^{-1}(X) = N X - \frac{N^2}{2} s \{Y, X\} + O(s^2)$. Projecting onto $\HH$ yields $M_{\sigma_s, f} = N I - \frac{N^2}{2} s \JJ_Y + O(s^2)$, whence $M_{\sigma_s, f}^{1/2} = \sqrt{N}(I - \frac{N}{4} s \JJ_Y + O(s^2))$, establishing~\eqref{eq:petz-first-order}. Since $\JJ_Y$ is symmetric on $\HH$ ($\Tr(X_1 \{Y, X_2\}) = \Tr(\{Y, X_1\} X_2)$), substituting~\eqref{eq:petz-first-order} into~\eqref{eq:frechet-master} proves~\eqref{eq:jordan-master}.
+\end{proof}
+
+\begin{remark}[Non-Tracial Secular Verification]
+When $P_{\CC(H)}(\LL_0^*(\sigma_0)) = 0$ selects a \emph{non-tracial} secular state $\sigma_0 \neq \frac{1}{N} I_N$, the general Fr\'echet formula~\eqref{eq:frechet-master} remains exact. For example, for $N = 3$, $H = \mathrm{diag}(0,1,4)$, and the driven reset generator with target $\tau_0 = 0.8|\psi\rangle\langle\psi| + 0.2\frac{I_3}{3}$ ($\psi = (0.6, 0.5, \sqrt{0.39})^T$), $\sigma_0 = \mathrm{diag}(\tau_0)$ is non-tracial and~\eqref{eq:frechet-master} predicts $\aloc(\infty) = 0.602872$, matching direct finite-drive evaluation at $\Omega = 500$ ($\aloc(500) = 0.602872$, matrix error $\|H_A(500) - H_{\infty,\mathrm{BKM}}\|_F = 1.45\times 10^{-3} = O(\Omega^{-1})$). An exact rational $N=3$ non-tracial SLD witness with $\sigma_0 = \mathrm{diag}(\frac{1}{2}, \frac{1}{3}, \frac{1}{6})$ is certified over $\Q$ in Suite~4 of \texttt{verify\_zero\_float.py}.
+\end{remark}
+
+% =========================================================================
+\section{Sharp \texorpdfstring{$N=2$ vs.\ $N \ge 3$}{N=2 vs. N>=3} Entropic Curvature Dichotomy and Exact Collapse Law}
+\label{sec:dichotomy}
+% =========================================================================
+
+We now apply Theorem~\ref{thm:frechet-jordan} to the canonical $N$-level isotropic $T_1 = T_2$ dissipative model---the \emph{driven biased depolarizing (reset) semigroup}
+\begin{equation}
+\label{eq:driven-reset}
+\LL_\Omega^*(\rho) \;=\; -i[\Omega H, \rho] + \gamma(\tau_0 - \rho)
+\qquad (\gamma > 0,\; \tau_0 \in \mathcal{S}(\MM),\; H \in \Herm(\MM)),
+\end{equation}
+whose undriven dissipator $-\LL_0^*|_{\HH} = \gamma I_{\HH}$ is strictly isotropic with zero Liouvillian exceptional point ($\Omega_{\mathrm{EP}} = 0$). For $N = 2$ with $H = \sigma_x$ and $\tau_0 = \frac{1}{2}(I_2 + \eta\sigma_z)$,~\eqref{eq:driven-reset} is \emph{identically} the isotropic $T_1 = T_2$ driven Optical Bloch semigroup of~\cite{Eriksson2026C28}. When $P_{\CC(H)}(\tau_0) = \frac{1}{N} I_N$ (so $\sigma_0 = \frac{1}{N} I_N$ and $\LL_0^*(\frac{1}{N}I_N) = \gamma\Delta_0$ where $\Delta_0 := \tau_0 - \frac{1}{N} I_N$), the unique NESS is explicitly given in the eigenbasis of $H = \mathrm{diag}(E_1,\dots,E_N)$ by $(\sigma_\infty(\Omega))_{jk} = \frac{\gamma}{\gamma + i\Omega(E_j - E_k)}(\tau_0)_{jk}$, which is strictly faithful for all sufficiently large $|\Omega|$ (and for all $\Omega \neq 0$ whenever $H$ has simple spectrum and $\tau_0$ is full on off-diagonals).
+
+\begin{theorem}[Sharp $N = 2$ Clifford vs.\ $N \ge 3$ Jordan-Anomaly Dichotomy and Exact Collapse Law]
+\label{thm:dichotomy}
+Consider the driven isotropic reset semigroup~\eqref{eq:driven-reset} on $\MM$ ($N \ge 2$) with $P_{\CC(H)}(\tau_0) = \frac{1}{N} I_N$ and $\Delta_0 := \tau_0 - \frac{1}{N} I_N \neq 0$, and let $f \in \mathcal{F}_{\mathrm{Petz}}$ be \emph{any} symmetric Petz monotone metric.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Universal Jordan Limit and $\frac{1}{2}\gamma$ Lower Bound:} Independently of both $H$ and $f$,
+\begin{equation}
+\label{eq:reset-Hinf}
+\lim_{|\Omega|\to\infty} H_{A,f}(\Omega) \;=\; H_\infty(\tau_0) \;:=\; \gamma\!\left(I_{\HH} + \frac{N}{4}\,\JJ_{\Delta_0}\right) \;\ge\; \frac{1}{2}\gamma\,I_{\HH},
+\end{equation}
+so $\lim_{|\Omega|\to\infty} \alpha_{\mathrm{loc},f}(\Omega) = \lambda_{\min}(H_\infty(\tau_0)) \ge \frac{1}{2}\gamma > 0$ unconditionally for every $N \ge 2$ and every target state $\tau_0 \in \mathcal{S}(\MM)$. In the eigenbasis of $\tau_0 = \sum_{j=1}^N p_j |e_j\rangle\langle e_j|$, the off-diagonal eigenoperators $|e_j\rangle\langle e_k|$ ($j \neq k$) have exact $H_\infty$-eigenvalues $\gamma\bigl(\frac{1}{2} + \frac{N}{4}(p_j + p_k)\bigr)$. For any pure target $\tau_0 = |\psi\rangle\langle\psi|$, $H_\infty(|\psi\rangle\langle\psi|)$ decomposes orthogonally on $\HH = V_{\perp,0} \oplus V_{\mathrm{cross}} \oplus V_{\mathrm{rad}}$ with exact spectrum
+\begin{equation}
+\label{eq:hinf-pure-spec}
+\spec\bigl(H_\infty(|\psi\rangle\langle\psi|)\bigr)
+\;=\; \Bigl\{\tfrac{1}{2}\gamma\text{ (mult }N^2-2N\text{)},\; \tfrac{N+2}{4}\gamma\text{ (mult }2N-2\text{)},\; \tfrac{N}{2}\gamma\text{ (mult }1\text{)}\Bigr\}
+\end{equation}
+(for $N = 2$, $N^2 - 2N = 0$ and $\frac{N+2}{4} = \frac{N}{2} = 1$, collapsing to $\gamma I_3$). For $N = 3$ and any symmetric-spectrum target $\spec(\tau_0) = (\frac{1}{3}+s, \frac{1}{3}, \frac{1}{3}-s)$ ($s \in (0, \frac{1}{3}]$), $\aloc(\infty) = \gamma(1 - \frac{\sqrt{3}}{2} s)$ exactly.
+
+\item \textbf{Sharp $N = 2$ vs.\ $N \ge 3$ Dimensional Dichotomy:}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item At $N = 2$, $\JJ_{\Delta_0} \equiv 0$ identically on $\HH = \mathfrak{su}(2)$, so $H_\infty(\tau_0) = \gamma I_3$, $\lim_{|\Omega|\to\infty}\alpha_{\mathrm{loc},f}(\Omega) = \gamma$, and $\kf(\Omega)$ remains strictly positive and $O(1)$ for all $\Omega \in \R$ (Theorem~\ref{thm:petz-n2}).
+\item For \emph{every} $N \ge 3$ and \emph{every} $\tau_0 \neq \frac{1}{N} I_N$ with $P_{\CC(H)}(\tau_0) = \frac{1}{N} I_N$, $\JJ_{\Delta_0} \neq 0$, $\aloc(\infty) < \gamma$ strictly, and $\kf(\Omega)$ collapses linearly to $-\infty$ for \emph{every} symmetric Petz metric $f \in \mathcal{F}_{\mathrm{Petz}}$ with exact $f$-invariant slope
+\begin{equation}
+\label{eq:jordan-collapse-general}
+\lim_{|\Omega|\to\infty} \frac{\kf(\Omega)}{|\Omega|}
+\;=\; \lambda_{\min}\bigl(S_{\mathrm{Jordan}}(\tau_0, H)\bigr) \;<\; 0,
+\qquad
+S_{\mathrm{Jordan}}(\tau_0, H) \;:=\; \sinh\!\Bigl(\frac{1}{2}\ad_{\log H_\infty(\tau_0)}\Bigr)(i\ad_H).
+\end{equation}
+\end{enumerate}
+
+\item \textbf{Exact Closed-Form $N$-Dimensional Spectrum of $S_{\mathrm{Jordan}}$ for Pure Targets:} Whenever $\tau_0 = |\psi\rangle\langle\psi|$ is pure with $P_{\CC(H)}(\tau_0) = \frac{1}{N} I_N$ (hence $\Var_\psi(H) = \Var(H) := \frac{1}{N}\Tr(H^2) - (\frac{1}{N}\Tr H)^2 > 0$), the complete spectrum of $S_{\mathrm{Jordan}}(|\psi\rangle\langle\psi|, H)$ depends \emph{solely} on $N$ and $\Var(H)$ (independent of all higher moments $\Tr H^3, \Tr H^4, \dots$): for every $N \ge 3$,
+\begin{equation}
+\label{eq:s-jordan-exact-spec}
+\begin{aligned}
+\spec\bigl(S_{\mathrm{Jordan}}\bigr) \;=\; \Bigl\{
+&\pm\frac{\sqrt{N - 2}}{2}\sqrt{\Var(H)}\text{ (mult }1\text{)},\;
+\pm\frac{N}{\sqrt{8(N + 2)}}\sqrt{\Var(H)}\text{ (mult }2(N - 2)\text{)},\\
+&0\text{ (mult }N^2 - 4N + 5\text{)}\Bigr\},
+\end{aligned}
+\end{equation}
+yielding the universal closed-form collapse law valid for \emph{every} $N \ge 2$, every pure target $\tau_0$ with $P_{\CC(H)}(\tau_0) = \frac{1}{N}I_N$, and every symmetric Petz metric $f \in \mathcal{F}_{\mathrm{Petz}}$:
+\begin{equation}
+\label{eq:exact-collapse-law}
+\lim_{|\Omega|\to\infty} \frac{\kf(\Omega)}{|\Omega|}
+\;=\; -\frac{\sqrt{N - 2}}{2}\,\sqrt{\Var(H)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $-\LL_0^*|_{\HH} = \gamma I_{\HH}$ and $\LL_0^*(\frac{1}{N}I_N) = \gamma\Delta_0$,~\eqref{eq:jordan-master} yields $H_\infty(\tau_0) = \gamma(I_{\HH} + \frac{N}{4}\JJ_{\Delta_0})$. For any unit vector $X \in \HH$ ($\Tr X^2 = 1$), since $\tau_0 \ge 0$ implies $\Delta_0 = \tau_0 - \frac{1}{N}I_N \ge -\frac{1}{N}I_N$,
+\[
+\langle X, H_\infty(\tau_0) X\rangle_{\mathrm{HS}}
+= \gamma\!\left(1 + \frac{N}{2}\Tr(\Delta_0 X^2)\right)
+= \gamma\!\left(\frac{1}{2} + \frac{N}{2}\Tr(\tau_0 X^2)\right) \;\ge\; \frac{1}{2}\gamma,
+\]
+proving~\eqref{eq:reset-Hinf} unconditionally (Lean~\texttt{thm04}). In an eigenbasis $\{|e_j\rangle\}$ of $\tau_0$, $\{\Delta_0, |e_j\rangle\langle e_k|\} = (p_j + p_k - \frac{2}{N})|e_j\rangle\langle e_k|$ is already traceless for $j \neq k$, giving exact eigenvalue $\gamma(1 + \frac{N}{4}(p_j + p_k - \frac{2}{N})) = \gamma(\frac{1}{2} + \frac{N}{4}(p_j + p_k))$.
+
+When $\tau_0 = |\psi\rangle\langle\psi|$ is pure, decompose $\HH = V_{\perp,0} \oplus V_{\mathrm{cross}} \oplus V_{\mathrm{rad}}$, where:
+\begin{itemize}[leftmargin=1.5em]
+\item $V_{\perp,0} := \{X \in \HH : X|\psi\rangle = 0\}$ ($\dim = (N-1)^2 - 1 = N^2 - 2N$): here $\tau_0 X = X\tau_0 = 0$, so $\JJ_{\Delta_0}(X) = -\frac{2}{N}X$ and $H_\infty X = \frac{1}{2}\gamma X$;
+\item $V_{\mathrm{cross}} := \{|\psi\rangle\langle\chi| + |\chi\rangle\langle\psi| : \chi \perp \psi\}$ ($\dim = 2(N-1)$): here $\tau_0 X + X\tau_0 = X$, so $\JJ_{\Delta_0}(X) = (1 - \frac{2}{N})X$ and $H_\infty X = \frac{N+2}{4}\gamma X$;
+\item $V_{\mathrm{rad}} := \R\,E_{\mathrm{rad}}$ ($\dim = 1$, where $E_{\mathrm{rad}} := \sqrt{\frac{N}{N-1}}(|\psi\rangle\langle\psi| - \frac{1}{N}I_N)$): here $\{|\psi\rangle\langle\psi| - \frac{1}{N}I_N, |\psi\rangle\langle\psi| - \frac{1}{N}I_N\}_0 = \frac{2(N-2)}{N}(|\psi\rangle\langle\psi| - \frac{1}{N}I_N)$, giving $H_\infty E_{\mathrm{rad}} = \gamma(1 + \frac{N-2}{2})E_{\mathrm{rad}} = \frac{N}{2}\gamma E_{\mathrm{rad}}$.
+\end{itemize}
+This establishes~\eqref{eq:hinf-pure-spec} (trace and Frobenius identities certified in Lean~\texttt{thm01}--\texttt{thm03}, \texttt{thm06}). For $N = 3$ with $\spec(\tau_0) = (\frac{1}{3}+s, \frac{1}{3}, \frac{1}{3}-s)$, the off-diagonal eigenvalues are $1 + \frac{3}{4}(\pm s) \ge 1 - \frac{3}{4}s$, while on the 2D traceless Cartan subspace $\{h_1 = \frac{1}{\sqrt{2}}\mathrm{diag}(1,0,-1),\, h_2 = \frac{1}{\sqrt{6}}\mathrm{diag}(1,-2,1)\}$, $\JJ_{\Delta_0}$ acts as $\frac{2s}{\sqrt{3}}\begin{psmallmatrix}0 & 1\\ 1 & 0\end{psmallmatrix}$, giving eigenvalues $1 \pm \frac{\sqrt{3}}{2}s$ (Lean~\texttt{thm05}); since $\frac{\sqrt{3}}{2} > \frac{3}{4}$, $\aloc(\infty) = \gamma(1 - \frac{\sqrt{3}}{2}s)$.
+
+(ii) At $N = 2$, every pair of traceless Hermitian $2\times 2$ matrices satisfies $\{Y, X\} = \Tr(YX)I_2$, hence $\JJ_Y \equiv 0$ identically. For $N \ge 3$, if $\Delta_0 \neq 0$, pick two distinct eigenvalues $p_1 < p_2$ of $\tau_0$ and a third eigenvalue $p_3$; on $\HH$, $\Tr(\JJ_{\Delta_0}) = 0$ and $\JJ_{\Delta_0} \neq 0$ (since at least one pair $(j,k)$ has $p_j + p_k \neq \frac{2}{N}$, or on Cartan $\Tr(\Delta_0^2) > 0$ gives nonzero action when $N \ge 3$). Hence $\lambda_{\min}(H_\infty(\tau_0)) < \gamma$. Moreover, $[H_\infty(\tau_0), i\ad_H] = 0$ would imply $[\JJ_{\Delta_0}, \ad_H] = 0$, i.e.\ $\JJ_{[H, \Delta_0]} = 0$ by the Leibniz rule; since $\JJ_Y = 0 \iff Y = 0$ for $N \ge 3$, this would force $[H, \Delta_0] = 0$, contradicting $P_{\CC(H)}(\Delta_0) = 0 \neq \Delta_0$. Because $H_{A,f}(\Omega) = H_\infty(\tau_0) + O(\Omega^{-1}) > 0$ and $K_{A,f}(\Omega) = i\Omega\ad_H + O(1)$, substituting into~\eqref{eq:petz-curv-def} yields
+\[
+\operatorname{Curv}_f(\Omega) \;=\; \Omega\,S_{\mathrm{Jordan}}(\tau_0, H) + O(1),
+\]
+where $S_{\mathrm{Jordan}}(\tau_0, H) = \sinh(\frac{1}{2}\ad_{\log H_\infty(\tau_0)})(i\ad_H)$ is nonzero, symmetric, and traceless (since $\sinh(\frac{1}{2}\ad_{\log H_\infty})$ kills diagonal entries in the $H_\infty$-eigenbasis), so $\lambda_{\min}(S_{\mathrm{Jordan}}) < 0 < \lambda_{\max}(S_{\mathrm{Jordan}})$. Taking $\Omega \to +\infty$ (and noting $\lambda_{\min}(-S_{\mathrm{Jordan}}) = -\lambda_{\max}(S_{\mathrm{Jordan}})$ as $\Omega \to -\infty$, with symmetry $\pm\lambda$ established below for pure targets) proves~\eqref{eq:jordan-collapse-general}.
+
+(iii) Let $\tau_0 = |\psi\rangle\langle\psi|$ be pure with $P_{\CC(H)}(\tau_0) = \frac{1}{N} I_N$. For any $D \in \CC(H)$, $\langle\psi|D|\psi\rangle = \Tr(\tau_0 D) = \Tr(P_{\CC(H)}(\tau_0) D) = \frac{1}{N}\Tr D$; applying this to $D = H$ and $D = H^2$ yields $\langle\psi|H|\psi\rangle = \frac{1}{N}\Tr H =: \bar{E}$ and $\Var_\psi(H) = \Var(H) =: v > 0$. Set $\tilde{H} := H - \bar{E} I_N$ and define the unit vector $|\phi\rangle := v^{-1/2}\tilde{H}|\psi\rangle \perp |\psi\rangle$.
+
+Crucially, because $H_\infty$ is a scalar multiple of the identity on each of the three sectors $V_{\perp,0}$ ($h_\perp = \frac{1}{2}\gamma$), $V_{\mathrm{cross}}$ ($h_{\mathrm{cross}} = \frac{N+2}{4}\gamma$), and $V_{\mathrm{rad}}$ ($h_{\mathrm{rad}} = \frac{N}{2}\gamma$), the commutator $[H_\infty, i\ad_{\tilde{H}}]$ vanishes identically inside each sector and receives contributions \emph{only} from the off-diagonal transitions $V_{\mathrm{rad}} \leftrightarrow V_{\mathrm{cross}}$ and $V_{\mathrm{cross}} \leftrightarrow V_{\perp,0}$! Moreover, $\tilde{H} = P_{\psi^\perp}\tilde{H}P_{\psi^\perp} + \sqrt{v}(|\phi\rangle\langle\psi| + |\psi\rangle\langle\phi|)$, and $P_{\psi^\perp}\tilde{H}P_{\psi^\perp}$ preserves each of $V_{\perp,0}$, $V_{\mathrm{cross}}$, and $V_{\mathrm{rad}}$ individually! Hence $S_{\mathrm{Jordan}}$ depends \emph{exclusively} on the rank-2 operator $\sqrt{v}(|\phi\rangle\langle\psi| + |\psi\rangle\langle\phi|)$ (and thus only on $N$ and $v = \Var(H)$!).
+
+Now compute the explicit action of $S_{\mathrm{Jordan}}$ in an orthonormal basis adapted to $\{|\psi\rangle, |\phi\rangle, |\chi_1\rangle,\dots,|\chi_{N-2}\rangle\}$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{The $3\times 3$ extremal tridiagonal block:} Consider the three orthonormal vectors
+\[
+e_1 := E_{\mathrm{rad}} \in V_{\mathrm{rad}}, \quad
+e_2 := \frac{i}{\sqrt{2}}(|\phi\rangle\langle\psi| - |\psi\rangle\langle\phi|) \in V_{\mathrm{cross}}, \quad
+e_3 := \sqrt{\frac{N-1}{N-2}}\!\left(|\phi\rangle\langle\phi| - \frac{1}{N-1}P_{\psi^\perp}\right) \in V_{\perp,0}.
+\]
+Direct calculation gives $i[\tilde{H}, e_1] = \sqrt{\frac{2N}{N-1}v}\,e_2$ and $P_{V_{\perp,0}}(i[\tilde{H}, e_2]) = \sqrt{\frac{2(N-2)}{N-1}v}\,e_3$ (while $e_1$ has zero direct coupling to $V_{\perp,0}$). Multiplying by the exact hyperbolic weights $\sinh\bigl(\frac{1}{2}\ln\frac{h_{\mathrm{rad}}}{h_{\mathrm{cross}}}\bigr) = \frac{N-2}{\sqrt{8N(N+2)}}$ (Lean~\texttt{thm10}) and $\sinh\bigl(\frac{1}{2}\ln\frac{h_{\mathrm{cross}}}{h_\perp}\bigr) = \frac{N}{\sqrt{8(N+2)}}$ (Lean~\texttt{thm11}), $S_{\mathrm{Jordan}}$ restricts on $\mathrm{span}\{e_1, e_2, e_3\}$ to the exact $3\times 3$ tridiagonal matrix $\begin{psmallmatrix}0 & b_1 & 0\\ b_1 & 0 & b_2\\ 0 & b_2 & 0\end{psmallmatrix}$ with
+\[
+b_1^2 = \frac{2N}{N-1}\cdot\frac{(N-2)^2}{8N(N+2)}\,v = \frac{(N-2)^2}{4(N-1)(N+2)}\,v, \qquad
+b_2^2 = \frac{2(N-2)}{N-1}\cdot\frac{N^2}{8(N+2)}\,v = \frac{N^2(N-2)}{4(N-1)(N+2)}\,v.
+\]
+Its eigenvalues are $\{0, \pm\sqrt{b_1^2 + b_2^2}\}$ (Lean~\texttt{thm16}), and by the miracle algebraic factorization $(N-2)^2 + N^2(N-2) = (N-2)(N-1)(N+2)$ (Lean~\texttt{thm09}), the denominator cancels identically:
+\begin{equation}
+\label{eq:miracle-sum}
+b_1^2 + b_2^2 \;=\; \frac{(N-2)(N-1)(N+2)}{4(N-1)(N+2)}\,v \;=\; \frac{N-2}{4}\,\Var(H)!
+\end{equation}
+\item \emph{The $2(N-2)$ decoupled $2\times 2$ bulk blocks:} For each $m \in \{1,\dots,N-2\}$, the two orthonormal pairs
+\[
+\left(\frac{|\chi_m\rangle\langle\psi| + |\psi\rangle\langle\chi_m|}{\sqrt{2}},\; \frac{i(|\chi_m\rangle\langle\phi| - |\phi\rangle\langle\chi_m|)}{\sqrt{2}}\right), \qquad
+\left(\frac{i(|\chi_m\rangle\langle\psi| - |\psi\rangle\langle\chi_m|)}{\sqrt{2}},\; \frac{|\chi_m\rangle\langle\phi| + |\phi\rangle\langle\chi_m|}{\sqrt{2}}\right)
+\]
+couple $V_{\mathrm{cross}}$ to $V_{\perp,0}$ via $i\sqrt{v}[|\phi\rangle\langle\psi|+|\psi\rangle\langle\phi|, \cdot]$ with exact matrix element $\pm\sqrt{v}$ and zero coupling to $V_{\mathrm{rad}}$, producing $2(N-2)$ exact $2\times 2$ blocks with eigenvalues $\pm\sinh\bigl(\frac{1}{2}\ln\frac{h_{\mathrm{cross}}}{h_\perp}\bigr)\sqrt{v} = \pm\frac{N}{\sqrt{8(N+2)}}\sqrt{\Var(H)}$.
+\item \emph{Zero modes:} The remaining vector $\frac{1}{\sqrt{2}}(|\phi\rangle\langle\psi| + |\psi\rangle\langle\phi|) \in V_{\mathrm{cross}}$ (which commutes with $|\phi\rangle\langle\psi| + |\psi\rangle\langle\phi|$) together with the $(N-2)^2 - 1$ traceless operators supported on $\mathrm{span}\{\chi_1,\dots,\chi_{N-2}\}$ plus the kernel of the $3\times 3$ block contribute $1 + ((N-2)^2 - 1) + 1 = (N-2)^2 + 1 = N^2 - 4N + 5$ zero eigenvalues (total multiplicity $2 + 4(N-2) + (N^2-4N+5) = N^2 - 1$, Lean~\texttt{thm13}).
+\end{enumerate}
+Finally, for every $N \ge 3$, $\frac{N-2}{4} - \frac{N^2}{8(N+2)} = \frac{N^2 - 8}{8(N+2)} > 0$ strictly (Lean~\texttt{thm12}), proving that $-\frac{\sqrt{N-2}}{2}\sqrt{\Var(H)}$ is the exact global minimum eigenvalue of $S_{\mathrm{Jordan}}$ and establishing~\eqref{eq:s-jordan-exact-spec}--\eqref{eq:exact-collapse-law} (certified directly on $8\times 8$ and $15\times 15$ matrices over $\Q$ in Suite~1, and at finite $\Omega = 100$ over $\Q$ in Suite~2).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_jordan_dichotomy_and_petz_n2.pdf}
+\caption{\textbf{Sharp $N = 2$ vs.\ $N \ge 3$ Entropic Curvature Dichotomy and $N = 2$ Petz Five-Metric Classification.} \textbf{(a)} Driven isotropic reset semigroup ($\gamma = 1$, pure $\tau_0 = |+\rangle\langle +|$): at $N = 2$ (Clifford), $\aloc \to 1$ and $\kbkm \to \frac{2}{3} > 0$ without collapse; at $N = 3$ ($H=\mathrm{diag}(0,1,2)$) and $N = 4$ ($H=\mathrm{diag}(0,1,2,3)$), $\aloc \to \frac{1}{2}$ while $\kbkm(\Omega)$ collapses linearly following the exact universal law $-\frac{\sqrt{N-2}}{2}\sqrt{\Var(H)}\,\Omega$ (dashed guides). \textbf{(b)} Complete $N = 2$ classification across all five canonical Petz monotone metrics ($T = 0, T_1 = T_2, H = \Omega\sigma_x$): strict ordering $\kappa_{\mathrm{SLD}} < \kappa_{\mathrm{WY}} < \kbkm < \kappa_{\mathrm{KMS}} < \kappa_{\mathrm{HARM}} \equiv 1$, sharp lower bound $1 - \frac{1}{\sqrt{3}} \approx 0.42265$, and exact persistent limits $1 - (\frac{1}{2} + f''(1))\eta^2$.}
+\label{fig:dichotomy-petz}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Sharp $N = 2$ vs.\ $N = 3, 4$ Jordan-anomaly dichotomy for driven isotropic reset ($\gamma = 1$, pure $\tau_0 = |+\rangle\langle +|$, BKM metric; reproduced by \texttt{scripts/reproduce\_numerics.py}; exact $8\times 8$ and $15\times 15$ $\Q$ spectral certificates in Suites~1--2 of \texttt{verify\_zero\_float.py}).}
+\label{tab:dichotomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Model & Exact $\Var(H)$ & Exact slope $-\frac{\sqrt{N-2}}{2}\sqrt{\Var}$ & $\aloc(\Omega=5)$ & $\kbkm(\Omega=5)$ & $\aloc(\Omega=500)$ & $\kbkm(500)/500$ \\
+\midrule
+$N=2,\; H=\mathrm{diag}(0,1)$ & $1/4$ & $0$ (no collapse) & $0.934545$ & $+0.665525$ & $0.999333$ & $+0.001333$ \\
+$N=3,\; H=\mathrm{diag}(0,1,2)$ & $2/3$ & $-1/\sqrt{6} \approx -0.408248$ & $0.502228$ & $-1.376129$ & $0.500000$ & $-0.406851$ \\
+$N=3,\; H=\mathrm{diag}(0,1,4)$ & $26/9$ & $-\sqrt{13/18} \approx -0.849837$ & $0.501207$ & $-3.630226$ & $0.500000$ & $-0.848441$ \\
+$N=4,\; H=\mathrm{diag}(0,1,2,3)$ & $5/4$ & $-\sqrt{5/8} \approx -0.790569$ & $0.500010$ & $-3.140548$ & $0.500000$ & $-0.788959$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =========================================================================
+\section{Universal \texorpdfstring{$N = 2$}{N=2} Petz Monotone-Metric Classification and Harmonic-Metric Rigidity}
+\label{sec:petz-n2}
+% =========================================================================
+
+Because $\JJ_{\Delta_0} \equiv 0$ at $N = 2$, the leading $O(\Omega^0)$ Jordan anomaly vanishes and the $O(\Omega^{-2})$ curvature of the Petz metric function $f \in \mathcal{F}_{\mathrm{Petz}}$ governs the large-drive limit. We now classify $\kf(\Omega)$ completely across the entire Petz family on the isotropic $T_1 = T_2$ qubit line ($\LL_\Omega^*(\rho) = -i[\Omega\sigma_x, \rho] + \gamma(\tau_0 - \rho)$ with $\tau_0 = \frac{1}{2}(I_2 + \eta\sigma_z)$, $\eta \in [0, 1]$, equivalent to Optical Bloch with $\gamma_1 = \gamma_2 = \gamma$ and $\gamma_\phi = \frac{\gamma}{4}$).
+
+\begin{theorem}[Universal $N = 2$ Petz Classification, Exact SLD Formula, Sharp Lower Bound, and Harmonic Rigidity]
+\label{thm:petz-n2}
+For the $N = 2$ isotropic $T_1 = T_2$ driven Optical Bloch semigroup ($\gamma > 0$, $\eta \in [0, 1]$, $H = \Omega\sigma_x$) and \emph{any} symmetric Petz monotone metric $f \in \mathcal{F}_{\mathrm{Petz}}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact Closed-Form Curvature and Universal Petz Ordering:} With NESS purity $r = \frac{\eta\gamma}{\sqrt{\gamma^2 + 4\Omega^2}}$ and Petz anisotropy ratio $\rho_{m,f}(r) := \sqrt{\frac{2}{1-r^2}\,m_f(\frac{1+r}{2}, \frac{1-r}{2})} \in [1, \frac{1}{\sqrt{1-r^2}}]$, the exact curvature is
+\begin{equation}
+\label{eq:petz-n2-exact}
+\kf(\Omega) \;=\; \gamma - |\Omega|(\rho_{m,f} - \rho_{m,f}^{-1})\sqrt{1 + \frac{\Omega^2(\rho_{m,f} + \rho_{m,f}^{-1})^2}{\gamma^2 - \Omega^2(\rho_{m,f} - \rho_{m,f}^{-1})^2}}.
+\end{equation}
+For any two Petz metrics with $f_1 \le f_2$ on $(0, \infty)$, $\kappa_{f_2}(\Omega) \le \kappa_{f_1}(\Omega)$ pointwise for every $\Omega \in \R$ and $\eta \in [0, 1]$! In particular, the five canonical metrics satisfy the exact pointwise chain
+\begin{equation}
+\label{eq:petz-chain}
+\kappa_{\mathrm{SLD}}(\Omega) \;\le\; \kappa_{\mathrm{WY}}(\Omega) \;\le\; \kbkm(\Omega) \;\le\; \kappa_{\mathrm{KMS}}(\Omega) \;\le\; \kappa_{\mathrm{HARM}}(\Omega) \;\equiv\; \gamma.
+\end{equation}
+
+\item \textbf{Exact Closed-Form SLD Curvature and Optimal Uniform Lower Bound:} At $T = 0$ ($\eta = 1$), the minimal Petz curvature $\kappa_{\mathrm{SLD}}$ admits the exact elementary closed form
+\begin{equation}
+\label{eq:sld-exact}
+\kappa_{\mathrm{SLD}}\!\left(\gamma, 0, \frac{\gamma}{4}, \Omega\right)
+\;=\; \gamma\!\left(1 - \sqrt{\frac{\gamma^2 + 4\Omega^2}{3\gamma^2 + 16\Omega^2}}\right)
+\qquad (\forall \Omega \neq 0),
+\end{equation}
+which increases strictly with $|\Omega|$ from $\bigl(1 - \frac{1}{\sqrt{3}}\bigr)\gamma$ as $\Omega \to 0^+$ to $\frac{1}{2}\gamma$ as $|\Omega| \to \infty$. Consequently, across \emph{all} symmetric Petz metrics $f \in \mathcal{F}_{\mathrm{Petz}}$, all drives $\Omega \in \R\setminus\{0\}$, and all temperatures $\eta \in [0, 1]$,
+\begin{equation}
+\label{eq:sharp-petz-lb}
+\kf(\Omega) \;\ge\; \gamma\!\left(1 - \sqrt{\frac{\gamma^2 + 4\Omega^2}{3\gamma^2 + 16\Omega^2}}\right)
+\;>\; \left(1 - \frac{1}{\sqrt{3}}\right)\gamma \;\approx\; 0.42265\,\gamma,
+\end{equation}
+and the constant $1 - \frac{1}{\sqrt{3}}$ is sharp.
+
+\item \textbf{Universal Petz Persistent-Deficit Law and Harmonic-Metric Rigidity:} For every $f \in \mathcal{F}_{\mathrm{Petz}}$, Petz's second derivative satisfies $-\frac{1}{2} \le f''(1) \le 0$, the third derivative obeys $f'''(1) = -\frac{3}{2} f''(1)$, $\rho_{m,f}(r) = 1 + (\frac{1}{2} + f''(1))r^2 + O(r^4)$, and
+\begin{equation}
+\label{eq:petz-persistent-law}
+\lim_{|\Omega|\to\infty} \kf(\Omega) \;=\; \gamma\Bigl(1 - \bigl(\tfrac{1}{2} + f''(1)\bigr)\eta^2\Bigr) \;\in\; \Bigl[\Bigl(1 - \frac{1}{2}\eta^2\Bigr)\gamma,\;\gamma\Bigr],
+\end{equation}
+yielding $\frac{1}{2}\gamma$ (SLD), $\frac{5}{8}\gamma$ (WY), $\frac{2}{3}\gamma$ (BKM), $\frac{3}{4}\gamma$ (KMS), and $\gamma$ (HARM) at $T = 0$. Moreover, $f_{\min}(x) = \frac{2x}{1+x}$ is the \emph{unique} symmetric Petz metric with zero persistent deficit (equivalently $f''(1) = -\frac{1}{2}$): it satisfies exact Bloch-ball isotropy $M_{\sigma,\mathrm{HARM}} = \frac{2}{1-r^2}I_3$ ($\rho_{m,\mathrm{HARM}}(r) \equiv 1$), hence $\alpha_{\mathrm{loc,HARM}}(\Omega) \equiv \kappa_{\mathrm{HARM}}(\Omega) \equiv \gamma$ for all $\Omega \in \R$ and $\eta \in [0, 1]$---yet in every $N \ge 3$ it collapses identically with slope $-\frac{\sqrt{N-2}}{2}\sqrt{\Var(H)}$ by Theorem~\ref{thm:dichotomy}(iii)!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any qubit state $\sigma = \frac{1}{2}(I_2 + r\hat{n}\cdot\vec{\sigma})$ with eigenvalues $p_\pm = \frac{1\pm r}{2}$, $J_{\sigma, f}$ acts identically to $J_{\sigma,\mathrm{BKM}}$ on the commuting subspace $\mathrm{span}\{I_2, \hat{n}\cdot\vec{\sigma}\}$ (since $m_f(p, p) = p$ for every $f \in \mathcal{F}_{\mathrm{Petz}}$), so the exact Schur complement yields $M_{\parallel, f} = \frac{2}{1-r^2}$ independently of $f$, while on the two orthogonal Pauli axes $M_{\perp, f} = m_f(p_+, p_-)^{-1}$. Thus $\rho_{m,f}(r)^2 = M_{\parallel, f}/M_{\perp, f} = \frac{2}{1-r^2} m_f(p_+, p_-)$, and~\eqref{eq:petz-bounds} gives $1 = \rho_{m,\mathrm{HARM}}^2 \le \rho_{m,f}^2 \le \rho_{m,\mathrm{SLD}}^2 = \frac{1}{1-r^2}$. Substituting into the exact $T_1 = T_2$ block reduction (Theorem~3.1(iii)(b) of~\cite{Eriksson2026C28}) gives~\eqref{eq:petz-n2-exact}. Setting $d(\rho) := |\Omega|(\rho - \rho^{-1})$ and $w(\rho) := |\Omega|(\rho + \rho^{-1})$, both $d(\rho)$ and $w(\rho)$ are strictly increasing on $\rho \ge 1$, and by Lean~\texttt{thm23} the radicand $d^2 + \frac{d^2 w^2}{\gamma^2 - d^2}$ is strictly increasing in $(d, w)$ on $0 \le d < \gamma$. Since $f_1 \le f_2 \implies \rho_{m,f_1} \le \rho_{m,f_2}$, this proves $\kappa_{f_2}(\Omega) \le \kappa_{f_1}(\Omega)$ pointwise, and Lean~\texttt{thm21} certifies $f_{\mathrm{HARM}} \le f_{\mathrm{KMS}} \le f_{\mathrm{WY}} \le f_{\mathrm{SLD}}$ (with $f_{\mathrm{KMS}} \le f_{\mathrm{BKM}} \le f_{\mathrm{WY}}$ the standard geometric--logarithmic--Stolarsky mean inequality), proving~\eqref{eq:petz-chain}.
+
+(ii) For SLD ($m_{\mathrm{SLD}} = \frac{1}{2}$) at $T = 0$ ($\eta = 1$, $\gamma = 1$ without loss of generality), set $u := 4\Omega^2 > 0$. Then $r^2 = \frac{1}{1+u}$, $1 - r^2 = \frac{u}{1+u}$, $\rho_{m,\mathrm{SLD}}^2 = \frac{1+u}{u}$ (Lean~\texttt{thm18}), giving $d^2 = \frac{1}{4(1+u)}$, $w^2 = \frac{(1+2u)^2}{4(1+u)}$, and $1 - d^2 = \frac{3+4u}{4(1+u)}$. Therefore, by Lean~\texttt{thm19} ($(3+4u) + (1+2u)^2 = 4(1+u)^2$),
+\[
+d^2 + \frac{d^2 w^2}{1 - d^2}
+= \frac{(3 + 4u) + (1 + 2u)^2}{4(1+u)(3+4u)}
+= \frac{4(1+u)^2}{4(1+u)(3+4u)}
+= \frac{1 + u}{3 + 4u},
+\]
+proving~\eqref{eq:sld-exact} identically! Since $\frac{1}{3} - \frac{1+u}{3+4u} = \frac{u}{3(3+4u)} > 0$ and $\frac{1+u}{3+4u} - \frac{1}{4} = \frac{1}{4(3+4u)} > 0$ for all $u > 0$ (Lean~\texttt{thm20}), $\kappa_{\mathrm{SLD}}$ increases strictly from $1 - \frac{1}{\sqrt{3}}$ to $\frac{1}{2}$. For $\eta < 1$, $r(\eta) < r(1)$ implies $\rho_{m,\mathrm{SLD}}(r(\eta)) < \rho_{m,\mathrm{SLD}}(r(1))$, so by monotonicity $\kappa_f(\Omega, \eta) \ge \kappa_{\mathrm{SLD}}(\Omega, \eta) \ge \kappa_{\mathrm{SLD}}(\Omega, 1) > 1 - \frac{1}{\sqrt{3}}$, proving~\eqref{eq:sharp-petz-lb} (bracket $\frac{422}{1000} < 1 - \frac{1}{\sqrt{3}} < \frac{423}{1000}$ certified in Lean~\texttt{thm24} and Suite~3).
+
+(iii) By the Kubo--Ando/L\"owner integral representation of symmetric operator monotone functions~\cite{KuboAndo1980,Petz1996}, every $f \in \mathcal{F}_{\mathrm{Petz}}$ admits a unique probability measure $\mu_f$ on $[0, 1]$ such that
+\begin{equation}
+\label{eq:petz-loewner}
+f(x) \;=\; \int_0^1 \frac{1 + \lambda}{2}\left(\frac{x}{x + \lambda} + \frac{x}{1 + \lambda x}\right) d\mu_f(\lambda),
+\end{equation}
+where $\mu_{f_{\max}} = \delta_0$ and $\mu_{f_{\min}} = \delta_1$. Differentiating~\eqref{eq:petz-loewner} twice at $x = 1$ gives $f''(1) = -\int_0^1 \frac{2\lambda}{(1+\lambda)^2}\,d\mu_f(\lambda) \in [-\frac{1}{2}, 0]$, with equality $f''(1) = -\frac{1}{2}$ \emph{if and only if} $\frac{2\lambda}{(1+\lambda)^2} = \frac{1}{2}$ $\mu_f$-a.e., i.e.\ $\mu_f = \delta_1$ and $f \equiv f_{\min}$ identically! Expanding $f(1+t) = 1 + \frac{1}{2}t + \frac{f''(1)}{2}t^2 + \frac{f'''(1)}{6}t^3 + O(t^4)$ in $f(x) = x f(x^{-1})$ gives $f'''(1) = -\frac{3}{2} f''(1)$ (Lean~\texttt{thm07}), and substituting $t = \frac{2r}{1-r}$ yields $m_f(\frac{1+r}{2}, \frac{1-r}{2}) = \frac{1}{2} + f''(1)r^2 + O(r^4)$ and $\rho_{m,f}(r)^2 = 1 + (1 + 2f''(1))r^2 + O(r^4)$ (Lean~\texttt{thm08}). Thus $\rho_{m,f} - \rho_{m,f}^{-1} = (1 + 2f''(1))r^2 + O(r^4) = (\frac{1}{2} + f''(1))\frac{\eta^2\gamma^2}{2\Omega^2} + O(\Omega^{-4})$, and inserting into~\eqref{eq:petz-n2-exact} proves~\eqref{eq:petz-persistent-law} (certified for all five metrics in exact $\Q$ in Suite~3 and Lean~\texttt{thm22}). For $f_{\min}(x) = \frac{2x}{1+x}$, $m_{\mathrm{HARM}}(p_+, p_-) = \frac{2p_+ p_-}{p_+ + p_-} = \frac{1-r^2}{2} = M_\parallel^{-1}$ (Lean~\texttt{thm17}), so $\rho_{m,\mathrm{HARM}}(r) \equiv 1$ and~\eqref{eq:petz-n2-exact} gives $\kappa_{\mathrm{HARM}}(\Omega) \equiv \gamma$ for all $\Omega \in \R$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete $N = 2$ Petz five-metric classification at $T = 0, T_1 = T_2$ ($\gamma = 1, H = \Omega\sigma_x$) vs.\ $N = 3$ Petz universality at $\Omega = 500$ ($H = \mathrm{diag}(0,1,4)$, pure $\tau_0 = |+\rangle\langle +|$, exact universal slope $-\sqrt{13/18} \approx -0.849837$; reproduced by \texttt{scripts/reproduce\_numerics.py}; exact $\Q$ interval certificates in Suite~3).}
+\label{tab:petz}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Metric $f$ & $f''(1)$ & $N=2$ ($\Omega=0.01$) & $N=2$ ($\Omega=0.25$) & $N=2$ ($\Omega=1$) & $N=2$ ($\Omega=50$) & $N=2$ Exact Limit & $N=3$ $\aloc(500)$ & $N=3$ $\kf(500)/500$ \\
+\midrule
+SLD ($f_{\max}$) & $0$ & $0.422688$ & $0.440983$ & $0.487011$ & $0.499994$ & $1/2 = 0.500000$ & $0.500000$ & $-0.848747$ \\
+Wigner--Yanase & $-1/8$ & $0.617908$ & $0.590269$ & $0.616324$ & $0.624996$ & $5/8 = 0.625000$ & $0.500000$ & $-0.848517$ \\
+BKM (log mean) & $-1/6$ & $0.760807$ & $0.650999$ & $0.660722$ & $0.666664$ & $2/3 \approx 0.666667$ & $0.500000$ & $-0.848441$ \\
+KMS (geom mean) & $-1/4$ & $0.930515$ & $0.763859$ & $0.748819$ & $0.749999$ & $3/4 = 0.750000$ & $0.500000$ & $-0.848289$ \\
+Harmonic ($f_{\min}$) & $-1/2$ & $1.000000$ & $1.000000$ & $1.000000$ & $1.000000$ & $1 = 1.000000$ & $0.500000$ & $-0.847837$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =========================================================================
+\section{Exact \texorpdfstring{$N$}{N}-Dimensional Global MLSI Phase Transition and Hierarchy Inversion}
+\label{sec:global-mlsi}
+% =========================================================================
+
+We finally lift the global-vs.-local analysis of~\cite{Eriksson2026C28} from $N = 2$ to arbitrary Hilbert-space dimension $N \ge 2$, proving an exact global MLSI phase transition between $N = 2$ and $N \ge 3$ and a complete structural inversion of the qubit curvature hierarchy.
+
+\begin{theorem}[Exact $N$-Dimensional Global MLSI Phase Transition: $\frac{\gamma}{2\ln 2}$ at $N = 2$ vs.\ $\frac{1}{2}\gamma$ for All $N \ge 3$]
+\label{thm:global-mlsi}
+Consider the driven isotropic reset semigroup $\LL_\Omega^*(\rho) = -i[\Omega H, \rho] + \gamma(\tau_0 - \rho)$ on $\MM$ ($N \ge 2$) with $P_{\CC(H)}(\tau_0) = \frac{1}{N} I_N$ and faithful NESS $\sigma_\infty(\Omega) = \frac{1}{N} I_N + \frac{1}{\Omega}\sigma_1 + O(\Omega^{-2})$ as $|\Omega| \to \infty$. Let $I_\Omega(\rho) := -\Tr[\LL_\Omega^*(\rho)(\log\rho - \log\sigma_\infty(\Omega))]$ and $\aglob(N, \Omega) := \inf_{\rho \in \mathcal{S}_+(\MM)\setminus\{\sigma_\infty(\Omega)\}} \frac{I_\Omega(\rho)}{2 D(\rho\|\sigma_\infty(\Omega))}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \textbf{Exact Basis-Free Relative-Entropy Identity:} For every $\rho \in \mathcal{S}_+(\MM)$ and every target $\tau_0 \in \mathcal{S}(\MM)$, $I_\Omega(\rho)$ converges to the exact $H$-independent limit
+\begin{equation}
+\label{eq:I-inf-general}
+\begin{aligned}
+I_\infty(\rho) \;:=\; \lim_{|\Omega|\to\infty} I_\Omega(\rho)
+&= \gamma\Bigl(\Tr\bigl((\rho - \tau_0)\log\rho\bigr) + N\Tr\bigl(\rho(\tau_0 - \tfrac{1}{N}I_N)\bigr)\Bigr) \\
+&= \gamma\Bigl(D(\rho\|\tfrac{1}{N}I_N) + D(\tau_0\|\rho) - D(\tau_0\|\tfrac{1}{N}I_N) + N\langle \rho - \tfrac{1}{N}I_N,\, \tau_0 - \tfrac{1}{N}I_N\rangle_{\mathrm{HS}}\Bigr).
+\end{aligned}
+\end{equation}
+
+\item \textbf{Unconditional Global MLSI Lower Bound $\frac{1}{2}\gamma$ for All $N \ge 2$ and All $\tau_0$:} For every $\rho \in \mathcal{S}_+(\MM)$ and every target state $\tau_0 = \sum_{k=1}^N \lambda_k |e_k\rangle\langle e_k| \in \mathcal{S}(\MM)$, setting $p_k := \langle e_k|\rho|e_k\rangle > 0$,
+\begin{equation}
+\label{eq:global-mlsi-lb}
+I_\infty(\rho) - \gamma\,D(\rho\|\tfrac{1}{N}I_N)
+\;\ge\; \gamma\sum_{k=1}^N \lambda_k\bigl(N p_k - 1 - \ln(N p_k)\bigr) \;\ge\; 0,
+\end{equation}
+proving unconditionally that $\liminf_{|\Omega|\to\infty} \aglob(N, \Omega) \ge \frac{1}{2}\gamma$ for every $N \ge 2$ and every $\tau_0 \in \mathcal{S}(\MM)$.
+
+\item \textbf{Exact Pure-Target Dimensional Phase Transition and Saturation Manifold:} Whenever $\tau_0 = |\psi\rangle\langle\psi|$ is pure, the large-drive global MLSI constant obeys the exact dimensional phase jump
+\begin{equation}
+\label{eq:mlsi-phase-jump}
+\lim_{|\Omega|\to\infty} \aglob(N, \Omega)
+\;=\; \begin{cases}
+\dfrac{\gamma}{2\ln 2} \;\approx\; 0.721348\,\gamma \;<\; \gamma = \aloc(\infty), & N = 2, \\[10pt]
+\dfrac{1}{2}\gamma \;=\; \aloc(\infty), & \text{every } N \ge 3!
+\end{cases}
+\end{equation}
+For every $N \ge 3$, equality $I_\infty(\rho) = \gamma D(\rho\|\frac{1}{N}I_N)$ holds on the entire $(N^2 - 2)$-dimensional (relative interior of) state manifold $\mathcal{M}_\psi := \{\rho \in \mathcal{S}_+(\MM)\setminus\{\frac{1}{N}I_N\} : \rho|\psi\rangle = \frac{1}{N}|\psi\rangle\}$, explicitly realized in every $N \ge 3$ by the rational state $\rho_N = \mathrm{diag}(\frac{1}{N}, \frac{3}{2N}, \frac{1}{2N}, \frac{1}{N}, \dots, \frac{1}{N})$ in an eigenbasis of $\tau_0$ (Suite~5 and Lean~\texttt{thm26}, \texttt{thm29}).
+
+\item \textbf{Structural Inversion of the Local-vs.-Global Hierarchy ($N = 2$ vs.\ $N \ge 3$):} Combining Theorems~\ref{thm:dichotomy}, \ref{thm:petz-n2}, and~\ref{thm:global-mlsi}(iii) for pure target $\tau_0 = |\psi\rangle\langle\psi|$ at $\gamma = 1$,
+\begin{align}
+N = 2:\quad & 0 \;<\; 1 - \frac{1}{\sqrt{3}} \;<\; \frac{2}{3} = \lim \kbkm^{\mathrm{loc}} \;<\; \frac{1}{2\ln 2} = \lim \aglob \;<\; 1 = \lim \aloc, \label{eq:hier-n2} \\
+N \ge 3:\quad & -\infty \leftarrow -\frac{\sqrt{N-2}}{2}\sqrt{\Var(H)}\,|\Omega| \sim \kbkm^{\mathrm{loc}}(\Omega) \;<\; 0 \;<\; \frac{1}{2} = \lim \aglob = \lim \aloc. \label{eq:hier-nge3}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\Tr([-i\Omega H, \rho]\log\rho) = 0$ identically and $\log\sigma_\infty(\Omega) = -\ln N\,I_N + \frac{N}{\Omega}\sigma_1 + O(\Omega^{-2})$ (where scalar multiples of $I_N$ vanish against $\Tr\LL_\Omega^*(\rho) = 0$),
+\begin{align*}
+I_\Omega(\rho)
+&= -\Tr\bigl((-i\Omega[H,\rho] + \gamma(\tau_0 - \rho))(\log\rho - \log\sigma_\infty(\Omega))\bigr) \\
+&= -\gamma\Tr\bigl((\tau_0 - \rho)\log\rho\bigr) - \Tr\bigl((-i\Omega[H,\rho])(-\tfrac{N}{\Omega}\sigma_1)\bigr) + O(|\Omega|^{-1}).
+\end{align*}
+Using cyclicity of trace and $i[H, \sigma_1] = \LL_0^*(\frac{1}{N}I_N) = \gamma(\tau_0 - \frac{1}{N}I_N)$, the coherent cross-term equals $-i N\Tr([H, \rho]\sigma_1) = +N\Tr(\rho\cdot i[H,\sigma_1]) = N\gamma\Tr(\rho(\tau_0 - \frac{1}{N}I_N))$, proving the first line of~\eqref{eq:I-inf-general}. Adding and subtracting $\ln N + \Tr(\tau_0\log\tau_0)$ (using $\Tr\rho = \Tr\tau_0 = 1$) yields the second line immediately.
+
+(ii) By Peierls--Bogoliubov / Jensen's inequality for the concave function $\ln$, $\langle e_k|\log\rho|e_k\rangle \le \ln\langle e_k|\rho|e_k\rangle = \ln p_k$ for every unit vector $|e_k\rangle$, with equality iff $|e_k\rangle$ is an eigenvector of $\rho$. Substituting $-\Tr(\tau_0\log\rho) \ge -\sum_{k=1}^N \lambda_k \ln p_k$ into~\eqref{eq:I-inf-general} and writing $\Tr(\rho\log\rho) = D(\rho\|\frac{1}{N}I_N) - \ln N$ gives
+\[
+I_\infty(\rho) - \gamma D(\rho\|\tfrac{1}{N}I_N)
+\;\ge\; \gamma\!\left(-\ln N - \sum_{k=1}^N \lambda_k\ln p_k + N\sum_{k=1}^N \lambda_k p_k - 1\right)
+= \gamma\sum_{k=1}^N \lambda_k\bigl(N p_k - 1 - \ln(N p_k)\bigr) \;\ge\; 0,
+\]
+since $x - 1 - \ln x \ge 0$ for all $x > 0$ with equality iff $x = 1$ (Lean~\texttt{thm25}).
+
+To pass rigorously from $\inf_\rho \frac{I_\infty(\rho)}{2D(\rho\|\frac{1}{N}I_N)} \ge \frac{1}{2}\gamma$ to $\liminf_{|\Omega|\to\infty} \aglob(N, \Omega) \ge \frac{1}{2}\gamma$ uniformly over $\mathcal{S}_+(\MM)\setminus\{\sigma_\infty(\Omega)\}$, fix $\delta_0 \in (0, \frac{1}{2N})$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Near $\sigma_\infty(\Omega)$ ($\|\rho - \sigma_\infty(\Omega)\|_2 \le \delta_0$):} Write $\rho = \sigma_\infty(\Omega) + X$ ($X \in \HH$, $\|X\|_2 \le \delta_0$). Because $-i\Omega[H, \sigma_\infty] = -\LL_0^*(\sigma_\infty) = O(1)$, expanding $\log(\sigma_\infty + X) - \log\sigma_\infty = J_{\sigma_\infty}^{-1}(X) + R_2(\sigma_\infty, X)$ around $\sigma_\infty = \frac{1}{N}I_N + O(\Omega^{-1})$ yields $\Tr((-i\Omega[H, X])\cdot J_{I_N/N}^{-1}(X)) = 0$ identically, while the higher-order Taylor terms $R_k(X)$ of $\log(\frac{1}{N}I_N + X)$ are polynomials in $X$ and therefore satisfy $\Tr([H, X] X^k) = 0$ for \emph{every} $k \ge 1$! Consequently, the $O(\Omega)$ coherent term cancels identically to all orders in $X$ at $\sigma_0 = \frac{1}{N}I_N$, leaving uniformly in $|\Omega| \ge \Omega_0$:
+\[
+I_\Omega(\sigma_\infty + X) = \langle M_{\sigma_\infty}^{1/2} X,\, H_A(\Omega) M_{\sigma_\infty}^{1/2} X\rangle + O\bigl(\|X\|_2^3 + |\Omega|^{-1}\|X\|_2^2\bigr).
+\]
+Since $\lambda_{\min}(H_A(\Omega)) \to \lambda_{\min}(H_\infty(\tau_0)) \ge \frac{1}{2}\gamma$ and $2 D(\sigma_\infty + X \| \sigma_\infty) = \|M_{\sigma_\infty}^{1/2} X\|_2^2 + O(\|X\|_2^3)$, choosing $\delta_0$ sufficiently small yields $\frac{I_\Omega(\rho)}{2D(\rho\|\sigma_\infty)} \ge \frac{1}{2}\gamma - \varepsilon$ uniformly for all $\|X\|_2 \le \delta_0$ and all large $|\Omega|$.
+\item \emph{Away from $\sigma_\infty(\Omega)$ ($\|\rho - \sigma_\infty(\Omega)\|_2 \ge \delta_0$):} On this region $D(\rho\|\frac{1}{N}I_N) \ge c(\delta_0) > 0$ by Pinsker's inequality, while $I_\Omega(\rho) - I_\infty(\rho) = O(|\Omega|^{-1})$ and $D(\rho\|\sigma_\infty(\Omega)) - D(\rho\|\frac{1}{N}I_N) = O(|\Omega|^{-1})$ hold uniformly in $\rho$, proving $\liminf_{|\Omega|\to\infty} \aglob(N, \Omega) \ge \frac{1}{2}\gamma$.
+\end{itemize}
+
+(iii) At $N = 2$, the equality conditions of~\eqref{eq:global-mlsi-lb} require $|\psi\rangle$ to be an eigenvector of $\rho$ with eigenvalue $p_0 = \frac{1}{2}$, which uniquely forces $p_1 = 1 - p_0 = \frac{1}{2}$ and $\rho = \frac{1}{2}I_2$ (Lean~\texttt{thm27}); the strict infimum over $\mathcal{S}_+(M_2(\C))\setminus\{\frac{1}{2}I_2\}$ is $\frac{\gamma}{2\ln 2}$ by Theorem~4.1(ii) of~\cite{Eriksson2026C28} (strict gap $\frac{1}{2} < \frac{5}{7} < \frac{1}{2\ln 2}$ in Lean~\texttt{thm28} and Suite~5). Conversely, for every $N \ge 3$, the manifold $\mathcal{M}_\psi = \{\rho \in \mathcal{S}_+(\MM)\setminus\{\frac{1}{N}I_N\} : \rho|\psi\rangle = \frac{1}{N}|\psi\rangle\}$ is non-empty of real dimension $(N-1)^2 - 1 = N^2 - 2N \ge 3$ inside $\mathcal{S}_+(\C^{N-1})$ (and contains the explicit rational witness $\rho_N = \mathrm{diag}(\frac{1}{N}, \frac{3}{2N}, \frac{1}{2N}, \frac{1}{N},\dots,\frac{1}{N})$, Lean~\texttt{thm26}, \texttt{thm29}, \texttt{thm32}; Suite~5). For every $\rho \in \mathcal{M}_\psi$, both inequalities in~\eqref{eq:global-mlsi-lb} are exact equalities, so $\frac{I_\infty(\rho)}{2 D(\rho\|\frac{1}{N}I_N)} = \frac{1}{2}\gamma$ identically; hence $\limsup_{|\Omega|\to\infty}\aglob(N, \Omega) \le \frac{1}{2}\gamma$, proving~\eqref{eq:mlsi-phase-jump}!
+
+(iv) Combining~\eqref{eq:exact-collapse-law},~\eqref{eq:sharp-petz-lb},~\eqref{eq:petz-persistent-law}, and~\eqref{eq:mlsi-phase-jump} (rational orderings in Lean~\texttt{thm31}) establishes~\eqref{eq:hier-n2}--\eqref{eq:hier-nge3}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_global_mlsi_and_frechet_nontracial.pdf}
+\caption{\textbf{Exact $N$-Dimensional Global MLSI Phase Transition and Petz Universality of $N = 3$ Jordan Collapse.} \textbf{(a)} Asymptotic global MLSI ratio $I_\infty(\rho)/(2 D_\infty(\rho))$ vs.\ pure-target overlap $p_0 = \langle\psi|\rho|\psi\rangle$: at $N = 2$ the infimum is $\frac{1}{2\ln 2} \approx 0.7213$ as $p_0 \to 1^-$; at $N = 3$ and $N = 4$, skewed states in $|\psi\rangle^\perp$ hit the exact universal floor $\frac{1}{2}$ at $p_0 = \frac{1}{N}$ (exact $\Q$ witness $\rho_* = \mathrm{diag}(\frac{1}{3}, \frac{1}{2}, \frac{1}{6})$ certified in Suite~5). \textbf{(b)} Normalized curvature $\kf(\Omega)/\Omega$ in $N = 3$ ($H = \mathrm{diag}(0,1,4)$, pure $\tau_0 = |+\rangle\langle +|$) across all five canonical Petz metrics (SLD, WY, BKM, KMS, Harmonic): every metric collapses to the exact same universal Jordan slope $-\sqrt{13/18} \approx -0.84984$.}
+\label{fig:mlsi-and-universality}
+\end{figure}
+
+% =========================================================================
+\section{Verification Architecture and Open Frontiers}
+\label{sec:verification}
+% =========================================================================
+
+All formal proofs, exact $\Q(i)$ certificates, and numerical benchmarks are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/frechet-jordan-bkm-curvature-petz-mlsi-dichotomy} in a three-layer architecture:
+\begin{enumerate}[label=\textbf{Layer \arabic*:},leftmargin=4.8em]
+\item \textbf{Standalone Zero-Mathlib Lean~4.36.0} (\path{lean/FrechetJordanPetzMlsi.lean}): 32~substantive standalone theorems (\texttt{thm01}--\texttt{thm32}) importing only \texttt{Init}, compiled with \path{-DwarningAsError=true} (0~\texttt{sorry}, 0~warnings, 0~custom axioms). Certifies the cleared-denominator algebraic, spectral, and inequality foundations of Theorems~\ref{thm:frechet-jordan}--\ref{thm:global-mlsi}: $H_\infty$ trace/Frobenius norms, universal $\frac{1}{2}\gamma$ lower bound, and $N=3$ Cartan determinant (\texttt{thm01}--\texttt{thm08}); the miracle tridiagonal factorization $(N-2)^2+N^2(N-2)=(N-2)(N-1)(N+2)$, hyperbolic weights, extremal dominance $N^2-8>0$, and exact multiplicity/Frobenius sums (\texttt{thm09}--\texttt{thm16}); exact harmonic Bloch isotropy, exact SLD closed-form radicand $\frac{1+u}{3+4u}$, Petz mean ordering and radicand monotonicity, and rational bracket $\frac{422}{1000} < 1-\frac{1}{\sqrt{3}} < \frac{423}{1000}$ (\texttt{thm17}--\texttt{thm24}); and the global MLSI $N=2$ obstruction, general-$N \ge 3$ saturation witnesses, and hierarchy inversion (\texttt{thm25}--\texttt{thm32}).
+\item \textbf{AST-Audited Zero-Float Exact $\Q(i)$ Suite} (\path{verify/verify_zero_float.py}): 6~self-contained suites running strictly over $\Q(i)$ and exact integer-rounded rational interval arithmetic with 0~floating-point literals, calls, or numeric imports (\texttt{ZERO\_FLOAT\_AST\_CLEAN}). Certifies the exact $8\times 8$ ($N=3$) and $15\times 15$ ($N=4$) spectra of $H_\infty$ and $S_{\mathrm{Jordan}}^2$ via Gram-form Bunch--Kaufman inertia (Suite~1); exact finite-$\Omega = 100$ $N=3$ NESS and linear SLD collapse $\kappa_{\mathrm{SLD}}(100) \in (-42, -40)$ (Suite~2); exact $N=2$ five-metric Petz ordering, harmonic unity, and persistent limits (Suite~3); $N=3$ Cartan block and non-tracial $\sigma_0 = \mathrm{diag}(\frac{1}{2}, \frac{1}{3}, \frac{1}{6})$ Fr\'echet witness (Suite~4); and exact $N=2$ vs.\ $N=3,4$ global MLSI saturation and excess witnesses (Suite~5), generating \path{verify/c29_exact_certificate.json}:
+\begin{center}
+\footnotesize\texttt{fe62f1e1122a8dd1eb600cae6cc83c647752a71e4d1bb3a292e878b84c6b070f}.
+\end{center}
+\item \textbf{Reproducible Benchmarks and Vector Figures} (\path{scripts/reproduce_numerics.py} and \path{scripts/generate_figures.py}): reproduces Tables~\ref{tab:dichotomy}--\ref{tab:petz} and generates Figures~\ref{fig:dichotomy-petz}--\ref{fig:mlsi-and-universality}.
+\end{enumerate}
+
+\paragraph{Open Frontiers.} Three natural directions open from this work:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Exact Global MLSI Constants for Mixed Isotropic Targets $\tau_0 = (1-\eta)\frac{1}{N}I_N + \eta|\psi\rangle\langle\psi|$:} Our exploratory numerics indicate that $\aglob(\infty)$ coincides with $\aloc(\infty) = (1 - \frac{1}{2}\eta)\gamma$ at $N = 3$ for $\eta \in [\frac{1}{2}, 1]$, but drops strictly below $(1 - \frac{1}{2}\eta)\gamma$ for $N \ge 4$ at intermediate $\eta$ (e.g.\ $0.7400 < 0.7500$ at $N=4, \eta=0.5$); characterizing the exact mixed-target phase boundary $\eta_c(N)$ remains open.
+\item \emph{Anisotropic $N$-Level Davies Generators and Multi-Body Spin Chains:} Applying Theorem~\ref{thm:frechet-jordan} to non-isotropic thermal $N$-level Davies semigroups (where $\Sym(-\LL_0^*)$ and $\frac{N}{4}\JJ_{\LL_0^*(I_N/N)}$ compete) to classify whether finite-drive stabilization windows can suppress the $N \ge 3$ Jordan collapse.
+\item \emph{Nonlinear Carlen--Maas Wasserstein--2 Geodesic Curvature under Non-Detailed Balance:} Extending the $N = 2$ vs.\ $N \ge 3$ Jordan-anomaly dichotomy from local NESS BKM curvature to global non-detailed-balance Wasserstein--2 geodesic convexity on $\mathcal{S}_+(\MM)$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{KuboAndo1980}
+F.~Kubo and T.~Ando, \emph{Means of positive linear operators}, Math.\ Ann.\ \textbf{246} (1980), 205--224.
+
+\bibitem{Petz1996}
+D.~Petz, \emph{Monotone metrics on matrix spaces}, Linear Algebra Appl.\ \textbf{244} (1996), 81--96.
+
+\bibitem{CarlenMaas2017}
+E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.~Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+
+\bibitem{DattaRouze2020}
+N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+
+\bibitem{GaoRouze2022}
+L.~Gao and C.~Rouz\'e, \emph{Complete entropic inequalities for quantum Markov chains}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), 183--238.
+
+\bibitem{Li2024}
+H.~Li, \emph{Complete Bakry--\'Emery Ricci curvature bounds for finite-dimensional quantum Markov semigroups}, Commun.\ Math.\ Phys.\ (2024).
+
+\bibitem{Eriksson2026C27}
+L.~Eriksson, \emph{Universal $N$-Fold Factorization, the Dual Bohr--Bochner Chiral Rectification Law, Driven Optical Bloch Curvature, and Goldilocks Over-Dephasing Windows for Non-Detailed-Balance Lindblad Semigroups}, AIRR \textbf{ARR-2026-7DPYW2H7K49S9RB2} (2026), \url{https://airr.science/papers/ARR-2026-7DPYW2H7K49S9RB2/}.
+
+\bibitem{Eriksson2026C28}
+L.~Eriksson, \emph{Non-Tracial BKM Entropic Ricci Curvature of Non-Detailed-Balance Lindblad Semigroups: Universal Hyperbolic Commutator Law, Persistent $\frac{1}{3}\eta^2$ Optical Bloch Anisotropy Deficit, Five-Way Zero-Temperature Separation, and Exact Positive-Curvature $\tau$-Cauchy--Bochner Chiral Diodes}, AIRR \textbf{ARR-2026-4DESMNGY8Z9ZTTED} (2026), \url{https://airr.science/papers/ARR-2026-4DESMNGY8Z9ZTTED/}.
+\end{thebibliography}
+
+\end{document}
