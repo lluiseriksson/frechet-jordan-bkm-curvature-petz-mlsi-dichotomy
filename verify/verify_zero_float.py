@@ -675,12 +675,9 @@ def suite4_cartan_and_frechet_nontracial():
     assert hermitian_inertia(mat_sub(B_Hinf, mat_scale(hi_al, G))) == (d - 1, 0, 1)
 
     # Part B: Exact Non-Tracial Diagonal Limit P_{C(H)}(tau0) = sigma_diag = diag(1/2, 1/3, 1/6) != I/3
-    # Using exact SLD metric (where M_SLD is 100% rational in Q!), check Frechet equivariance:
-    # At Om = 200, H = diag(0, 1, 4), tau0 = sigma_diag + tau_off (off-diagonals = 1/12):
-    # Verify exact finite-Om H_A(200) matches H_inf = I - sym(D(M^{1/2})[tau_off] M^{-1/2})!
-    # In exact rational SLD metric, J_SLD(sigma_diag) is DIAGONAL in the computational basis with
-    #   j_{ab} = (p_a + p_b)/2 in Q => M_SLD(sigma_diag) has EXACT rational eigenvalues and
-    #   its Frechet derivative D(M_SLD)[tau_off] = -M_SLD(sigma_diag) * D(J_SLD)[tau_off] * M_SLD(sigma_diag) is 100% rational!
+    # Using exact SLD metric (inverting the full 9x9 J_SLD superoperator on M_3(C) in exact Q to
+    # capture the exact trace-sector Schur complement!), certify finite-Om=200 non-tracial bounds:
+    # H = diag(0, 1, 4), tau0 = sigma_diag + tau_off (off-diagonals = 1/12).
     H_diag = [Fraction(0), Fraction(1), Fraction(4)]
     p_diag = [Fraction(1, 2), Fraction(1, 3), Fraction(1, 6)]
     tau_nt = [[Qi(p_diag[i]) if i == j else Qi(Fraction(1, 12)) for j in range(3)] for i in range(3)]

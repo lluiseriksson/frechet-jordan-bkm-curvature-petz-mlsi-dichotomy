@@ -13,7 +13,7 @@
    - **6/6 self-contained suites PASS** (`ZERO_FLOAT_AST_CLEAN`, 0 floats, 0 forbidden imports) via exact Hermitian Bunch--Kaufman $LDL^*$ inertia over $\mathbb{Q}(i)$ and integer-rounded rational interval arithmetic.
    - Deterministic certificate `verify/c29_exact_certificate.json` (`master_sha256`):
      ```
-     fe62f1e1122a8dd1eb600cae6cc83c647752a71e4d1bb3a292e878b84c6b070f
+     c5adf773910a949464b39ad3dd2d6bf6a2ebb1cd96251dfe093a765b454b73d5
      ```
 3. **Layer 3 — Reproducible Numerical Benchmarks & Vector Figures (`scripts/reproduce_numerics.py`, `scripts/generate_figures.py`):**
    - Reproduces Tables 1–3 and generates both vector figures embedded in `paper/paper.pdf`.

@@ -69,7 +69,7 @@ theorem thm04_hinf_universal_half_lower_bound (N pj pk D : Int)
     trace 2, discriminant 3*s^2, and cleared determinant (4*q^2 - 3*p^2) > 0 for |p/q| <= 1/3. -/
 theorem thm05_n3_cartan_block_determinant (p q : Int) (hq : q > 0) (hbound : 3 * p <= q) (hneg : -q <= 3 * p) :
     4 * q * q - 3 * p * p > 0 /\
-    (4 * q * q) - 4 * (4 * q * q - 3 * p * p) = 12 * p * p - 12 * q * q := by
+    (4 * q) * (4 * q) - 4 * (4 * q * q - 3 * p * p) = 12 * p * p := by
   have h9p2 : 9 * (p * p) <= q * q := by
     by_cases hp : p >= 0
     · have h1 : 3 * p >= 0 := by omega

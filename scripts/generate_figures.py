@@ -170,7 +170,7 @@ def make_fig1():
     ax2.set_xlabel(r"Rabi drive $\Omega$ ($N=2$, $T=0$, $T_1=T_2$, $\gamma=1$)")
     ax2.set_ylabel(r"Petz-metric curvature $\kappa_f(\Omega)$")
     ax2.set_title(r"(b) $N=2$ Petz Classification: $\lim\kappa_f = 1 - (\frac{1}{2}+f''(1))\eta^2$")
-    ax2.legend(loc="upper right", bbox_to_anchor=(0.99, 0.93), frameon=True, framealpha=0.95, fontsize=7.8)
+    ax2.legend(loc="upper right", bbox_to_anchor=(0.99, 0.89), frameon=True, framealpha=0.95, fontsize=7.6)
     ax2.grid(alpha=0.22, which="both")
 
     plt.tight_layout(w_pad=2.2)
